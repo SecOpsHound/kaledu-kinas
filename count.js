@@ -1,5 +1,7 @@
 // GoatCounter: https://www.goatcounter.com
 // This file is released under the ISC license: https://opensource.org/licenses/ISC
+// kaledu-kinas changes: the query string is never sent (path only, q empty) and the
+// #toggle-goatcounter message does not repeat the page address.
 ;(function() {
 	'use strict';
 
@@ -27,7 +29,7 @@
 			e: !!(vars.event || goatcounter.event),
 			s: window.screen.width,
 			b: is_bot(),
-			q: location.search,
+			q: '',
 		}
 
 		var rcb, pcb, tcb  // Save callbacks to apply later.
@@ -96,7 +98,7 @@
 			if (a.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, ''))
 				loc = a
 		}
-		return (loc.pathname + loc.search) || '/'
+		return loc.pathname || '/'
 	}
 
 	// Run function after DOM is loaded.
@@ -242,7 +244,7 @@
 		}
 		else {
 			localStorage.setItem('skipgc', 't')
-			alert('GoatCounter tracking is now DISABLED in this browser until ' + location + ' is loaded again.')
+			alert('GoatCounter tracking is now DISABLED in this browser until #toggle-goatcounter is loaded again.')
 		}
 	}
 

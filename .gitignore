@@ -1,0 +1,2 @@
+# half-written files from fetch_tv.py (it writes <date>.json.tmp, then renames)
+*.tmp
