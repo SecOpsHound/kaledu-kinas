@@ -109,6 +109,25 @@ h2{font-size:clamp(24px,6vw,32px);color:var(--gold)}
 .note{color:var(--mute);font-style:italic;margin:0}
 .state{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--parch2);font-style:italic}
 
+.fullbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:10px;padding:10px 14px;border:1px dashed var(--line);border-radius:12px;background:rgba(10,14,29,.25);color:var(--parch2);cursor:pointer;font-size:16px}
+.fullbtn::before{content:"▾";color:var(--gold)}
+.fullbtn[aria-expanded=true]{border-style:solid;color:var(--gold)}.fullbtn[aria-expanded=true]::before{content:"▴"}
+.fullp{margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(5,7,15,.55)}
+.fchips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity}
+.fch{flex:none;scroll-snap-align:start;min-height:44px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:15px;white-space:nowrap}
+.fch[aria-pressed=true]{background:var(--gold);color:#22170a;border-color:var(--gold)}
+.fch i{font-style:normal;color:var(--gold)}.fch[aria-pressed=true] i{color:#7a1a2c}
+.flist{list-style:none;margin:0;padding:0;max-height:min(62vh,540px);overflow:auto;position:relative;overscroll-behavior:contain}
+.fi{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;padding:9px 8px;border-bottom:1px solid rgba(233,196,106,.08)}
+.ft{font:700 15px/1.45 Cinzel,serif;color:var(--parch2);white-space:nowrap}
+.fn small{color:var(--mute);font-size:14px;white-space:nowrap}
+.fn .kind{margin-left:6px;vertical-align:1px}
+.fi.film{background:rgba(233,196,106,.12);box-shadow:inset 3px 0 0 var(--gold)}
+.fi.film .fn{color:var(--gold);font-weight:600}
+.fi.past{opacity:.45}
+.fi.now{background:rgba(122,26,44,.55);box-shadow:inset 3px 0 0 #e05a6a}
+.nowb{display:inline-block;margin-left:6px;padding:3px 7px;border-radius:6px;background:#e05a6a;color:#fff;font:600 13px/1 "EB Garamond",serif;vertical-align:1px}
+.fsrc{margin:10px 0 0;font-size:14px;color:var(--mute)}
 footer{background:#05070f;color:var(--mute);font-size:15px}
 footer p{margin:0 0 8px}
 .spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#ffe7a0;box-shadow:0 0 8px #ffd36b;pointer-events:none;z-index:6;animation:fly .7s ease-out forwards}
@@ -202,7 +221,7 @@ footer p{margin:0 0 8px}
 
 <footer class="band">
   <div class="wrap">
-    <p id="updated">Programa atnaujinama pirmadieniais ir ketvirtadieniais iki sausio 1 d.</p>
+    <p id="updated">Kalėdinių filmų sąrašas atnaujinamas pirmadieniais ir ketvirtadieniais, visa TV programa – kasdien (iki sausio 1 d.).</p>
     <p>Kanalų programos kartais keičiasi – prieš žiūrėdami pasitikrinkite <a href="https://www.tv3.lt/programos/lietuviski-kanalai">TV programą</a>.</p>
     <p>Filmų atranka ir patarimai – Claude. ★ pažymėti filmai išsaugomi tik šiame įrenginyje.</p>
   </div>
@@ -262,19 +281,60 @@ function renderToday(){
   const box=$('today');
   if(!list.length){
     const next=all.filter(s=>s.date>NOW.date).sort(sortS)[0];
-    box.innerHTML=`<p class="empty">Šiandien kalėdinių filmų per TV nerodo.${next?` Artimiausias – <b>${esc(next.title)}</b>, ${esc(short(next.date))} ${esc(next.time)}, ${esc(next.ch)}.`:''}</p>`;
+    box.innerHTML=`<p class="empty">Šiandien kalėdinių filmų per TV nerodo.${next?` Artimiausias – <b>${esc(next.title)}</b>, ${esc(short(next.date))} ${esc(next.time)}, ${esc(next.ch)}.`:''}</p>`+fullWidget('t:'+NOW.date,'Visa šiandienos TV programa');
     return;
   }
   box.innerHTML='<ul class="tlist">'+list.map(s=>{
     const past=s.date===NOW.date&&NOW.mins-tmin(s.time)>120;
-    return`<li class="trow${past?' past':''}"><div class="big">${esc(s.time)}${s.date!==NOW.date?'<small>po vidurnakčio</small>':past?'<small>jau rodė</small>':''}</div><div><div class="meta">${chip(s.ch)}${kindBadge(s.kind)}${isPick(s)?'<span class="pm">Patariame</span>':''}</div><h3>${esc(s.title)}</h3><p class="orig">${esc([s.orig,s.year,s.genre].filter(Boolean).join(' · '))}</p></div></li>`}).join('')+'</ul>';
+    return`<li class="trow${past?' past':''}"><div class="big">${esc(s.time)}${s.date!==NOW.date?'<small>po vidurnakčio</small>':past?'<small>jau rodė</small>':''}</div><div><div class="meta">${chip(s.ch)}${kindBadge(s.kind)}${isPick(s)?'<span class="pm">Patariame</span>':''}</div><h3>${esc(s.title)}</h3><p class="orig">${esc([s.orig,s.year,s.genre].filter(Boolean).join(' · '))}</p></div></li>`}).join('')+'</ul>'+fullWidget('t:'+NOW.date,'Visa šiandienos TV programa');
 }
+
+/* full day programme of all channels: tv/<date>.json, loaded on demand */
+const ORDER=['LRT','LNK','TV3','BTV','TV6','TV8','TV3 Plus','LRT Plius','Lietuvos Rytas TV','TV1','Info TV','Delfi TV','2tv'];
+const rank=c=>{const i=ORDER.indexOf(c);return i<0?99:i};
+const tvCache=new Map(),tvLoading=new Set(),fullOpen=new Map();   // slot ("t:"/"d:" + date) -> chosen channel
+function fullWidget(slot,label){const open=fullOpen.has(slot);
+  return`<button class="fullbtn" data-slot="${esc(slot)}" data-l="${esc(label)}" aria-expanded="${open}">${open?'Slėpti pilną programą':esc(label)}</button><div class="fullp" data-pslot="${esc(slot)}"${open?'':' hidden'}>${open?fullHTML(slot):''}</div>`}
+function fullHTML(slot){
+  const d=slot.slice(2),data=tvCache.get(d);
+  if(data===undefined)return'<p class="note">Kraunama visa programa…</p>';
+  const chans=(data&&Array.isArray(data.channels)?data.channels:[]).filter(c=>c&&typeof c.ch==='string'&&Array.isArray(c.items)&&c.items.length).sort((a,b)=>rank(a.ch)-rank(b.ch));
+  if(!chans.length)return'<p class="note">Šios dienos pilna TV programa dar neskelbta – ji atsiranda maždaug savaitę į priekį.</p>';
+  const films=new Map(allShows().filter(s=>s.date===d).map(s=>[s.ch+'|'+s.time,s]));
+  const filmCh=new Set([...films.values()].map(s=>s.ch));
+  let ch=fullOpen.get(slot);
+  if(!chans.some(c=>c.ch===ch)){const f=[...films.values()].sort(sortS)[0];ch=f&&chans.some(c=>c.ch===f.ch)?f.ch:chans[0].ch}
+  const items=chans.find(c=>c.ch===ch).items,today=d===NOW.date;
+  const rows=items.map((it,i)=>{
+    const st=tmin(it.t),nx=i+1<items.length?tmin(items[i+1].t):1740,f=films.get(ch+'|'+it.t);
+    const past=today&&nx<=NOW.mins,now=today&&st<=NOW.mins&&NOW.mins<nx;
+    return`<li class="fi${f?' film':''}${past?' past':''}${now?' now':''}"><span class="ft">${esc(it.t)}</span><span class="fn">${esc(it.title)}${it.ep?` <small>${esc(it.ep)}</small>`:''}${now?'<b class="nowb">Dabar</b>':''}${f?kindBadge(f.kind):''}</span></li>`}).join('');
+  return`<div class="fchips" role="group" aria-label="Kanalai">${chans.map(c=>`<button class="fch" data-slot="${esc(slot)}" data-ch="${esc(c.ch)}" aria-pressed="${c.ch===ch}">${esc(c.ch)}${filmCh.has(c.ch)?' <i>★</i>':''}</button>`).join('')}</div><ul class="flist">${rows}</ul><p class="fsrc">★ – šią dieną šiuo kanalu rodomas kalėdinis filmas. Šaltinis: <a href="https://www.tv3.lt/programos/lietuviski-kanalai?d=${encodeURIComponent(d)}">tv3.lt TV programa</a>.</p>`;
+}
+function fillFull(slot){
+  for(const p of document.querySelectorAll('[data-pslot]')){if(p.dataset.pslot!==slot)continue;
+    p.hidden=!fullOpen.has(slot);if(p.hidden)continue;
+    p.innerHTML=fullHTML(slot);const l=p.querySelector('.flist'),n=l&&l.querySelector('.now');if(n)l.scrollTop=Math.max(0,n.offsetTop-60);
+    p.querySelector('.fch[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'})}
+  for(const b of document.querySelectorAll('.fullbtn'))if(b.dataset.slot===slot){const o=fullOpen.has(slot);b.setAttribute('aria-expanded',o);b.textContent=o?'Slėpti pilną programą':b.dataset.l}
+}
+function loadTv(d){
+  if(tvCache.has(d)||tvLoading.has(d))return;tvLoading.add(d);
+  fetch('tv/'+encodeURIComponent(d)+'.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{tvLoading.delete(d);tvCache.set(d,j);
+    for(const s of fullOpen.keys())if(s.slice(2)===d)fillFull(s)});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.fullbtn');
+  if(b){const s=b.dataset.slot;if(fullOpen.has(s))fullOpen.delete(s);else{fullOpen.set(s,'');loadTv(s.slice(2))}fillFull(s);return}
+  const c=e.target.closest('.fch');
+  if(c){fullOpen.set(c.dataset.slot,c.dataset.ch);fillFull(c.dataset.slot)}
+});
 
 const curWeek=()=>weeks.find(w=>NOW.date>=w.from&&NOW.date<=w.to)||(NOW.date<weeks[0].from?weeks[0]:weeks[weeks.length-1]);
 const filtersOn=()=>chFilter!=='Visi'||onlyPicks||onlyStars;
 function showLi(s){const k=key(s),on=!!store[k];
   return`<li class="show${isPick(s)?' is-pick':''}"><div class="time">${esc(s.time)}${isNight(s.time)?'<small>naktį</small>':''}</div><div><div class="meta">${chip(s.ch)}${kindBadge(s.kind)}${isPick(s)?'<span class="pm">Patariame</span>':''}</div><h4>${esc(s.title)}</h4><p class="orig">${esc([s.orig,s.year,s.genre].filter(Boolean).join(' · '))}</p><p class="about">${esc(s.about)}</p></div><button class="star" data-k="${esc(k)}" aria-pressed="${on}" aria-label="${on?'Pašalinti iš mano sąrašo':'Noriu žiūrėti'}">★</button></li>`}
-const dayBlock=(d,body)=>`<section class="day"><h3>${esc(dayName(d))}${d===NOW.date?'<span class="badge-today">Šiandien</span>':''}</h3>${body}</section>`;
+const dayBlock=(d,body)=>`<section class="day"><h3>${esc(dayName(d))}${d===NOW.date?'<span class="badge-today">Šiandien</span>':''}</h3>${body}${fullWidget('d:'+d,'Visa dienos TV programa')}</section>`;
 
 function renderPicks(){
   const w=(sel==='all'?curWeek():weeks.find(x=>x.id===sel))||{};
@@ -341,7 +401,7 @@ function load(){
     weeks=[...map.values()].filter(w=>w.from&&w.to).sort((a,b)=>a.from<b.from?-1:1);
     const cur=weeks.find(w=>NOW.date>=w.from&&NOW.date<=w.to);
     sel=(cur||(NOW.date<weeks[0].from?weeks[0]:weeks[weeks.length-1])).id;
-    if(data.updated){const u=new Date(data.updated);if(!isNaN(u))$('updated').textContent='Atnaujinta '+u.toLocaleString('lt-LT',{timeZone:'Europe/Vilnius',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+'. Programa atnaujinama pirmadieniais ir ketvirtadieniais iki sausio 1 d.'}
+    if(data.updated){const u=new Date(data.updated);if(!isNaN(u))$('updated').textContent='Atnaujinta '+u.toLocaleString('lt-LT',{timeZone:'Europe/Vilnius',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+'. Kalėdinių filmų sąrašas atnaujinamas pirmadieniais ir ketvirtadieniais, visa TV programa – kasdien (iki sausio 1 d.).'}
     renderToday();renderAll();
   }).catch(()=>{clearTimeout(timer);
     const msg='<p class="state">Nepavyko užkrauti programos. Patikrinkite ryšį ir atnaujinkite puslapį.</p>';
@@ -349,6 +409,7 @@ function load(){
   });
 }
 countdown();$('today-date').textContent=dayName(NOW.date);load();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&nowLT().date!==NOW.date)location.reload()});
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce){
