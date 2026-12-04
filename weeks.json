@@ -1,0 +1,52 @@
+{
+  "updated": "2026-12-04T09:55:00+02:00",
+  "source": "https://www.tv3.lt/programos/lietuviski-kanalai",
+  "weeks": [
+    {
+      "id": "2026-12-04",
+      "label": "Gruodžio 4–6 d.",
+      "from": "2026-12-04",
+      "to": "2026-12-06",
+      "checkedTo": "2026-12-06",
+      "intro": "Savaitgalis prasideda tikra Kalėdų klasika: abi „Vienas namuose“ dalys, stebuklingi „Fantastiniai gyvūnai“ sekmadienio rytą ir jauki šventinė melodrama per TV8.",
+      "picks": [
+        { "date": "2026-12-06", "time": "19:30", "ch": "TV3", "why": "Sekmadienio vakaras visai šeimai: Kevinas vienas Niujorke, Kalėdų eglė Rokfelerio centre ir balandžių moteris. Šilčiau nebūna." },
+        { "date": "2026-12-06", "time": "10:35", "ch": "LNK", "why": "Pats burtų metas: magija, stebuklingos būtybės ir senasis Niujorkas. Puikus jaukus sekmadienio rytas su kakava." },
+        { "date": "2026-12-05", "time": "16:00", "ch": "TV8", "why": "Kalėdų filmų Nr. 1. Šeštadienio popietę – su mandarinais ir visa šeima ant sofos." }
+      ],
+      "shows": [
+        { "date": "2026-12-04", "time": "22:45", "ch": "LRT", "title": "Bridžitos Džouns dienoraštis", "orig": "Bridget Jones's Diary", "year": 2001, "kind": "klasika", "genre": "romantinė komedija", "about": "Vieniša londonietė, jos dienoraštis ir du visiškai skirtingi vyrai. Istorija prasideda Naujųjų dienos vaišėmis ir baigiasi snieguotą žiemos vakarą." },
+        { "date": "2026-12-05", "time": "00:45", "ch": "TV3", "title": "Kietas riešutėlis", "orig": "Die Hard", "year": 1988, "kind": "kaledinis", "genre": "veiksmo", "about": "Policininkas Džonas Makleinas atvyksta į Kalėdų vakarėlį Los Andželo dangoraižyje, į kurį įsiveržia teroristai. Kalėdinis filmas suaugusiems." },
+        { "date": "2026-12-05", "time": "10:45", "ch": "LNK", "title": "Čarlis ir šokolado fabrikas", "orig": "Charlie and the Chocolate Factory", "year": 2005, "kind": "klasika", "genre": "šeimos pasaka", "about": "Timo Burtono pasaka apie neturtingą berniuką, laimėjusį auksinį bilietą į paslaptingą Vilio Vonkos šokolado fabriką." },
+        { "date": "2026-12-05", "time": "16:00", "ch": "TV8", "title": "Vienas namuose", "orig": "Home Alone", "year": 1990, "kind": "kaledinis", "genre": "šeimos komedija", "about": "Per Kalėdas namie netyčia paliktas Kevinas gina namus nuo dviejų nevykėlių vagių." },
+        { "date": "2026-12-05", "time": "16:00", "ch": "TV3", "title": "Togo", "orig": "Togo", "year": 2019, "kind": "klasika", "genre": "žiemos nuotykis", "about": "Tikra istorija apie šunų kinkinį, 1925-ųjų žiemą per Aliaską gabenusį vaistus nuo difterijos. Jaudinantis žiemos nuotykis visai šeimai." },
+        { "date": "2026-12-06", "time": "01:45", "ch": "LRT", "title": "Bridžitos Džouns dienoraštis", "orig": "Bridget Jones's Diary", "year": 2001, "kind": "klasika", "genre": "romantinė komedija", "about": "Pakartojimas naktį: vieniša londonietė, jos dienoraštis ir du visiškai skirtingi vyrai." },
+        { "date": "2026-12-06", "time": "10:35", "ch": "LNK", "title": "Fantastiniai gyvūnai ir kur juos rasti", "orig": "Fantastic Beasts and Where to Find Them", "year": 2016, "kind": "klasika", "genre": "fantastinis nuotykis", "about": "Magiškas nuotykis 1926-ųjų Niujorke: magas zoologas Niutas Skamanderis ieško iš lagamino pabėgusių stebuklingų būtybių." },
+        { "date": "2026-12-06", "time": "16:00", "ch": "TV8", "title": "Kalėdos kalnų viešbutyje", "orig": "Christmas at the Chalet", "year": 2023, "kind": "kaledinis", "genre": "melodrama", "about": "Po skyrybų moteris per klaidą atsiduria slidinėjimo kurorto viešbutyje ir apie savo šventes pasakoja internete, o viešbučio savininkas Erikas tampa jos istorijos dalimi. Vaidina Teri Hatcher." },
+        { "date": "2026-12-06", "time": "19:30", "ch": "TV3", "title": "Vienas namuose 2. Pasiklydęs Niujorke", "orig": "Home Alone 2: Lost in New York", "year": 1992, "kind": "kaledinis", "genre": "šeimos komedija", "about": "Šįkart Kevinas per Kalėdas atsiduria vienas Niujorke – o tie patys vagys jau laisvėje." },
+        { "date": "2026-12-06", "time": "21:55", "ch": "LRT", "title": "Mažosios moterys", "orig": "Little Women", "year": 2019, "kind": "klasika", "genre": "drama", "about": "Gretos Gerwig ekranizacija apie keturias seseris Marč – nuo jaukių Kalėdų rytų iki suaugusiųjų svajonių. Vaidina Saoirse Ronan, Emma Watson, Florence Pugh." }
+      ]
+    },
+    {
+      "id": "2026-12-07",
+      "label": "Gruodžio 7–13 d.",
+      "from": "2026-12-07",
+      "to": "2026-12-13",
+      "checkedTo": "2026-12-10",
+      "intro": "Darbo dienų vakarais 21:00 TV8 kasdien rodo naują kalėdinę melodramą. Savaitgalio programa atsiras ketvirtadienį.",
+      "picks": [
+        { "date": "2026-12-09", "time": "21:00", "ch": "TV8", "why": "Imbierinių namelių konkursas, konditerė ir sena meilė – saldžiausias savaitės vakaras." },
+        { "date": "2026-12-10", "time": "21:00", "ch": "TV8", "why": "Vokiška šventinė drama apie Kalėdų vakarienę, kuri pasisuka visai ne taip – šilta ir su humoru." },
+        { "date": "2026-12-08", "time": "21:00", "ch": "TV8", "why": "Kelionė pagal tėčio paliktą žemėlapį – jauki kalėdinė istorija antradienio vakarui." }
+      ],
+      "shows": [
+        { "date": "2026-12-07", "time": "02:45", "ch": "LRT Plius", "title": "Mažosios moterys", "orig": "Little Women", "year": 2019, "kind": "klasika", "genre": "drama", "about": "Pakartojimas naktį: Gretos Gerwig ekranizacija apie keturias seseris Marč." },
+        { "date": "2026-12-07", "time": "21:00", "ch": "TV8", "title": "Mano Kalėdų herojus", "orig": "My Christmas Hero", "year": 2023, "kind": "kaledinis", "genre": "melodrama", "about": "Jauki kalėdinė melodrama lengvam pirmadienio vakarui." },
+        { "date": "2026-12-08", "time": "21:00", "ch": "TV8", "title": "Sugrįžimas į Lobių kalvą", "orig": "A Christmas Less Traveled", "year": 2024, "kind": "kaledinis", "genre": "drama", "about": "Tėčiui mirus, bankrotui artimos užkandinės vadovė leidžiasi į kelionę pagal jo paliktą žemėlapį ir balso žinutę, o kelyje sutinka Greisoną. Vaidina Candace Cameron Bure." },
+        { "date": "2026-12-09", "time": "21:00", "ch": "TV8", "title": "Saldžiausios Kalėdos", "orig": "The Sweetest Christmas", "year": 2017, "kind": "kaledinis", "genre": "melodrama", "about": "Konditerė ir buvęs kulinarijos mokyklos partneris vėl susitinka imbierinių namelių konkurso finale. Vaidina Lacey Chabert." },
+        { "date": "2026-12-09", "time": "22:30", "ch": "TV3", "title": "Kietas riešutėlis 2", "orig": "Die Hard 2", "year": 1990, "kind": "kaledinis", "genre": "veiksmo", "about": "Kūčių vakarą Vašingtono oro uoste Makleinas vėl stoja prieš teroristus. Veiksmo filmas suaugusiems." },
+        { "date": "2026-12-10", "time": "21:00", "ch": "TV8", "title": "Kalėdų vaivorykštė", "orig": "Ein Regenbogen zu Weihnachten", "year": 2023, "kind": "kaledinis", "genre": "drama", "about": "Veterinarė ir vienišas tėvas planuoja Kalėdų vakarienę, kurioje ji turi susipažinti su jo paaugliais vaikais, tačiau vakaras pasisuka ne taip." }
+      ]
+    }
+  ]
+}

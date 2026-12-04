@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalėdų kino burtai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, magical, a little mysterious – a winter evening by candlelight.
+   IDEA: an enchanted castle's Christmas cinema programme, delivered on parchment.
+   PICTURE: night castle with lit windows, floating candles, falling snow.
+   COLOUR and TYPE: night blue-black, burgundy, emerald, candle gold; Cinzel + EB Garamond.
+   LAYOUT: one mobile column – scene, today, picks, weekly programme, footer. */
+:root{color-scheme:dark;--night:#0a0e1d;--night2:#121833;--sky:#1c2350;--burg:#5e1020;--burg2:#7a1a2c;--emer:#0d4434;--gold:#e9c46a;--gold2:#b98a2e;--parch:#f2e4c2;--parch2:#e6d2a4;--ink:#2b1c0e;--text:#efe7d4;--mute:#b9b09c;--line:rgba(233,196,106,.25)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--text);font:17px/1.55 "EB Garamond",Georgia,"Times New Roman",serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+a{color:var(--gold)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}
+
+/* hero scene */
+.hero{position:relative;background:radial-gradient(120% 80% at 70% 0%,#2a2f6b 0%,transparent 60%),linear-gradient(#070a17 0%,var(--sky) 62%,#3a2e5a 100%);overflow:hidden;text-align:center}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 28% 8%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 47% 22%,#ffe9b0 50%,transparent 51%),radial-gradient(1px 1px at 66% 12%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 84% 26%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 92% 6%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 6% 40%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 38% 38%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 76% 44%,#fff 50%,transparent 51%);animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.hero-text{position:relative;z-index:2;padding:34px 18px 0}
+.kicker{font:600 15px/1.3 "EB Garamond",serif;font-style:italic;color:var(--parch2);margin:0 0 10px;text-wrap:balance}
+.nw{white-space:nowrap}
+h1{font-family:"Cinzel Decorative",Cinzel,Georgia,serif;font-size:clamp(34px,10vw,56px);line-height:1.05;background:linear-gradient(100deg,#b98a2e 0%,#f7e3a3 25%,#e9c46a 45%,#fff6d6 52%,#e9c46a 60%,#b98a2e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s linear infinite;filter:drop-shadow(0 2px 10px rgba(233,196,106,.25))}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:-150% 0}}
+.count{display:inline-flex;align-items:center;gap:8px;margin:16px 0 0;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:rgba(10,14,29,.55);font-family:Cinzel,serif;font-size:15px;color:var(--parch)}
+.count b{color:var(--gold);font-size:20px}
+.scene{position:relative;height:clamp(210px,26vw,400px);margin-top:6px}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.c1{left:6%;top:18%}.c2{left:14%;top:32%;animation-delay:-2s!important}.c3{left:24%;top:6%;animation-delay:-3.4s!important}
+.c4{left:77%;top:8%;animation-delay:-1.2s!important}.c5{left:86%;top:30%;animation-delay:-4s!important}.c6{left:94%;top:14%;animation-delay:-.6s!important}
+@media(max-width:760px){.c3,.c4,.moon{display:none}.c1{left:5%;top:14%}.c2{left:13%;top:36%}.c5{left:87%;top:32%}.c6{left:95%;top:12%}}
+.win{animation:glow 3s ease-in-out infinite alternate}
+.win:nth-of-type(3n){animation-delay:-1.2s}.win:nth-of-type(4n){animation-delay:-2.1s}
+@keyframes glow{from{opacity:.65}to{opacity:1}}
+.candle{position:absolute;width:9px;height:32px;border-radius:2px;background:linear-gradient(90deg,#d9cfb5,#fffaf0 45%,#cfc4a8);animation:bob 5s ease-in-out infinite;z-index:1}
+.candle::before{content:"";position:absolute;left:50%;top:-15px;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 70%,#fff 0 20%,#ffd36b 40%,#f08a24 75%,transparent 80%);animation:flick .18s ease-in-out infinite alternate;transform-origin:50% 100%}
+.candle::after{content:"";position:absolute;left:50%;top:-30px;width:44px;height:44px;margin-left:-22px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,110,.35),transparent 68%)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes flick{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.92,1.08) rotate(2deg)}}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* sections */
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h2{font-size:clamp(24px,6vw,32px);color:var(--gold)}
+.sub{color:var(--mute);margin:4px 0 0;font-style:italic}
+.today{background:linear-gradient(180deg,#3a2e5a 0%,var(--burg) 38%,#3d0b16 100%)}
+.tlist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.trow{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(10,14,29,.35)}
+.trow.past{opacity:.5}
+.big{font:700 26px/1 Cinzel,serif;color:var(--gold);white-space:nowrap}
+.big small{display:block;font:italic 13px/1.3 "EB Garamond",serif;color:var(--parch2);margin-top:4px}
+.trow h3{font-size:19px;color:var(--parch)}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:14px;color:var(--parch2);font-style:italic;margin:0}
+
+.picks{background:var(--emer);background:radial-gradient(90% 60% at 50% 0%,#14614b 0%,var(--emer) 55%,#082c22 100%)}
+.pgrid{display:grid;gap:16px}
+@media(min-width:760px){.pgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{position:relative;padding:22px 18px 18px;border-radius:6px;color:var(--ink);background:radial-gradient(120% 90% at 30% 10%,#fbf1d6 0%,var(--parch) 45%,var(--parch2) 100%);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 40px rgba(150,110,40,.25)}
+.card h3{font-size:20px;color:#4a1410;margin:0 46px 6px 0}
+.card .when{font:600 15px/1.4 "EB Garamond",serif;color:#5b3d17;margin:0 0 8px}
+.card p{margin:0}
+.seal{position:absolute;top:-12px;right:14px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b8323f,#7a1a2c 60%,#4e0d18);box-shadow:0 3px 8px rgba(0,0,0,.4);color:#f6d68a;font:700 20px/1 Cinzel,serif}
+
+/* programme */
+.prog{background:linear-gradient(180deg,var(--night2),var(--night))}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px 8px;scrollbar-width:thin}
+.tab{flex:none;scroll-snap-align:start;min-height:52px;padding:8px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.03);cursor:pointer;text-align:left;line-height:1.2}
+.tab b{display:block;font:700 15px/1.2 Cinzel,serif;white-space:nowrap}
+.tab span{font-size:14px;color:var(--mute);font-style:italic}
+.tab[aria-selected=true]{background:var(--gold);color:#22170a;border-color:var(--gold)}
+.tab[aria-selected=true] span{color:#4a3512}
+@media(min-width:760px){.tabs{flex-wrap:wrap;overflow:visible}}
+.tab.all{border-style:dashed}
+.wk{font-size:20px;color:var(--gold);margin:30px 0 14px;padding-top:18px;border-top:2px solid var(--line)}
+.wk:first-child{margin-top:0;padding-top:0;border-top:0}
+.intro{margin:6px 0 14px;color:var(--parch2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:16px}
+.chip[aria-pressed=true]{background:rgba(233,196,106,.18);border-color:var(--gold);color:var(--gold)}
+.day{margin:0 0 22px}
+.day h3{font-size:17px;color:var(--parch);padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge-today{font:600 13px/1 "EB Garamond",serif;background:var(--burg2);color:#fff;padding:4px 10px;border-radius:999px}
+.shows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.show{display:grid;grid-template-columns:62px minmax(0,1fr) 44px;gap:10px;align-items:start;padding:12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(233,196,106,.12)}
+.show.is-pick{border-color:rgba(233,196,106,.55);background:rgba(233,196,106,.07)}
+.time{font:700 20px/1.1 Cinzel,serif;color:var(--gold);white-space:nowrap}
+.time small{display:block;font:italic 13px/1.2 "EB Garamond",serif;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.ch{font:700 13px/1 Cinzel,serif;padding:5px 8px;border-radius:6px;background:var(--c,#444);color:#fff;white-space:nowrap}
+.kind{font-size:13px;line-height:1;padding:5px 8px;border-radius:6px;border:1px solid var(--line);color:var(--parch2);white-space:nowrap}
+.kind.k-kaledinis{border-color:#b8323f;color:#ffb3ba}
+.pm{font-size:13px;line-height:1;padding:5px 8px;border-radius:6px;background:var(--gold);color:#22170a;white-space:nowrap}
+.show h4{margin:2px 0 2px;font:600 19px/1.25 "EB Garamond",serif;color:var(--parch)}
+.orig{margin:0 0 4px;font-size:15px;color:var(--mute);font-style:italic}
+.about{margin:0;font-size:16px}
+.star{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:20px;color:var(--mute)}
+.star[aria-pressed=true]{color:#22170a;background:var(--gold);border-color:var(--gold)}
+.note{color:var(--mute);font-style:italic;margin:0}
+.state{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--parch2);font-style:italic}
+
+footer{background:#05070f;color:var(--mute);font-size:15px}
+footer p{margin:0 0 8px}
+.spark{position:fixed;width:6px;height:6px;border-radius:50%;background:#ffe7a0;box-shadow:0 0 8px #ffd36b;pointer-events:none;z-index:6;animation:fly .7s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+@media(max-width:400px){.show{grid-template-columns:54px minmax(0,1fr) 44px;padding:10px;gap:8px}.time{font-size:18px}.trow{grid-template-columns:64px minmax(0,1fr)}.big{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}#snow{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="hero-text">
+    <p class="kicker">Kalėdiniai filmai per Lietuvos televiziją · <span class="nw">gruodžio 4 d. – sausio 1 d.</span></p>
+    <h1>Kalėdų kino burtai</h1>
+    <p class="count" id="count">Šventės artėja</p>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <span class="candle c1"></span><span class="candle c2"></span><span class="candle c3"></span>
+    <span class="candle c4"></span><span class="candle c5"></span><span class="candle c6"></span>
+    <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="snowA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4eaf6"/><stop offset="1" stop-color="#9fabc9"/></linearGradient>
+        <linearGradient id="snowB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fc"/><stop offset="1" stop-color="#c4cde2"/></linearGradient>
+        <radialGradient id="moonG"><stop offset="0" stop-color="#fff8e0" stop-opacity=".9"/><stop offset=".45" stop-color="#f3e3b0" stop-opacity=".35"/><stop offset="1" stop-color="#f3e3b0" stop-opacity="0"/></radialGradient>
+        <radialGradient id="warm"><stop offset="0" stop-color="#ffc870" stop-opacity=".35"/><stop offset="1" stop-color="#ffc870" stop-opacity="0"/></radialGradient>
+        <symbol id="tree" viewBox="0 0 20 40"><path d="M10 0 L18 16 H14 L20 30 H12 V40 H8 V30 H0 L6 16 H2 Z" fill="#0b2a22"/><path d="M10 0 L18 16 H14 L20 30 H12 V40 H10Z" fill="#071d17"/><path d="M10 0 L13.5 7 Q10 9 6.5 7 Z M5 17 Q10 20 15 17 L16 19 Q10 22 4 19Z M2 30.5 Q10 33 18 30.5 L19 32 Q10 35 1 32Z" fill="#e8eef8" opacity=".9"/></symbol>
+        <symbol id="win" viewBox="0 0 4 7"><path d="M0 7 V2 Q2 -1 4 2 V7 Z" fill="#ffcf6a"/></symbol>
+      </defs>
+      <g class="moon"><circle cx="840" cy="96" r="46" fill="url(#moonG)"/><circle cx="840" cy="96" r="20" fill="#fff6dc"/><circle cx="847" cy="91" r="18" fill="#f6e9c4" opacity=".5"/></g>
+      <path d="M0 200 L90 150 L170 185 L260 140 L360 182 L450 156 L540 192 L660 166 L760 188 L860 146 L960 182 L1060 150 L1200 178 V300 H0Z" fill="#1b2046"/>
+      <ellipse cx="600" cy="246" rx="230" ry="40" fill="url(#warm)"/>
+      <g fill="#0f1330">
+        <rect x="452" y="130" width="42" height="122"/><path d="M446 132 L473 72 L500 132Z"/>
+        <rect x="706" y="122" width="44" height="130"/><path d="M700 124 L728 66 L756 124Z"/>
+        <rect x="568" y="106" width="64" height="146"/><path d="M560 108 L600 60 L640 108Z"/>
+        <rect x="494" y="170" width="74" height="82"/><rect x="632" y="166" width="74" height="86"/>
+        <path d="M494 170 v-8 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v8 h10Z M632 166 v-8 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v8 h8 v-8 h8 v8 h10Z"/>
+        <rect x="520" y="142" width="18" height="30"/><path d="M516 144 L529 116 L542 144Z"/>
+        <rect x="664" y="136" width="18" height="32"/><path d="M660 138 L673 108 L686 138Z"/>
+        <path d="M600 60 V44" stroke="#0f1330" stroke-width="2"/>
+      </g>
+      <path d="M600 45 L618 50 L600 55Z" fill="#7a1a2c"/>
+      <g fill="#262d5c">
+        <rect x="488" y="130" width="6" height="122"/><rect x="744" y="122" width="6" height="130"/><rect x="624" y="106" width="8" height="146"/>
+        <path d="M473 72 L500 132 L487 132Z M728 66 L756 124 L742 124Z M600 60 L640 108 L620 108Z M529 116 L542 144 L535 144Z M673 108 L686 138 L679 138Z"/>
+      </g>
+      <g>
+        <use class="win" href="#win" x="469" y="160" width="8" height="14"/><use class="win" href="#win" x="469" y="198" width="8" height="14"/>
+        <use class="win" href="#win" x="724" y="152" width="8" height="14"/><use class="win" href="#win" x="724" y="192" width="8" height="14"/>
+        <use class="win" href="#win" x="596" y="134" width="8" height="14"/><use class="win" href="#win" x="596" y="168" width="8" height="14"/>
+        <use class="win" href="#win" x="506" y="200" width="7" height="12"/><use class="win" href="#win" x="528" y="200" width="7" height="12"/><use class="win" href="#win" x="550" y="200" width="7" height="12"/>
+        <use class="win" href="#win" x="646" y="196" width="7" height="12"/><use class="win" href="#win" x="668" y="196" width="7" height="12"/><use class="win" href="#win" x="690" y="196" width="7" height="12"/>
+        <use class="win" href="#win" x="526" y="152" width="6" height="10"/><use class="win" href="#win" x="670" y="146" width="6" height="10"/>
+      </g>
+      <path d="M588 252 V230 Q600 214 612 230 V252Z" fill="#d9a54e"/>
+      <path d="M0 262 Q180 236 360 252 Q480 238 600 248 Q720 238 840 252 Q1020 236 1200 258 V300 H0Z" fill="url(#snowA)"/>
+      <use href="#tree" x="40" y="196" width="34" height="68"/><use href="#tree" x="95" y="216" width="24" height="48"/><use href="#tree" x="170" y="208" width="28" height="56"/>
+      <use href="#tree" x="250" y="230" width="18" height="36"/><use href="#tree" x="330" y="226" width="20" height="40"/><use href="#tree" x="384" y="238" width="14" height="28"/>
+      <use href="#tree" x="802" y="238" width="14" height="28"/><use href="#tree" x="850" y="226" width="20" height="40"/><use href="#tree" x="930" y="230" width="18" height="36"/>
+      <use href="#tree" x="990" y="208" width="28" height="56"/><use href="#tree" x="1070" y="216" width="24" height="48"/><use href="#tree" x="1128" y="196" width="34" height="68"/>
+      <path d="M0 284 Q300 268 600 280 T1200 276 V300 H0Z" fill="url(#snowB)"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="band today" aria-labelledby="h-today">
+    <div class="wrap">
+      <div class="sec-h"><div><h2 id="h-today">Šiandien per TV</h2><p class="sub" id="today-date"></p></div></div>
+      <div id="today"><p class="empty">Burtai kraunasi…</p></div>
+    </div>
+  </section>
+
+  <section class="band picks" aria-labelledby="h-picks">
+    <div class="wrap">
+      <div class="sec-h"><div><h2 id="h-picks">Savaitės patarimai</h2><p class="sub" id="picks-sub">Ką verta pamatyti šią savaitę</p></div></div>
+      <div class="pgrid" id="picks"></div>
+    </div>
+  </section>
+
+  <section class="band prog" aria-labelledby="h-prog">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="h-prog">Visa programa</h2></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Savaitės"></div>
+      <p class="intro" id="intro"></p>
+      <div class="chips" id="chips" aria-label="Filtrai"></div>
+      <div id="days"><p class="state">Burtai kraunasi…</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p id="updated">Programa atnaujinama pirmadieniais ir ketvirtadieniais iki sausio 1 d.</p>
+    <p>Kanalų programos kartais keičiasi – prieš žiūrėdami pasitikrinkite <a href="https://www.tv3.lt/programos/lietuviski-kanalai">TV programą</a>.</p>
+    <p>Filmų atranka ir patarimai – Claude. ★ pažymėti filmai išsaugomi tik šiame įrenginyje.</p>
+  </div>
+</footer>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<script>
+{
+const FRAME=[
+  {id:'2026-12-04',from:'2026-12-04',to:'2026-12-06',label:'Gruodžio 4–6 d.'},
+  {id:'2026-12-07',from:'2026-12-07',to:'2026-12-13',label:'Gruodžio 7–13 d.'},
+  {id:'2026-12-14',from:'2026-12-14',to:'2026-12-20',label:'Gruodžio 14–20 d.'},
+  {id:'2026-12-21',from:'2026-12-21',to:'2026-12-27',label:'Gruodžio 21–27 d.'},
+  {id:'2026-12-28',from:'2026-12-28',to:'2027-01-01',label:'Gruodžio 28 – sausio 1 d.'}];
+const CH={'TV3':'#b3122e','TV6':'#c4561a','TV8':'#7a3a9e','TV3 Plus':'#13705f','LNK':'#1d55ad','BTV':'#8f6a1c','LRT':'#2a6a8f','LRT Plius':'#2f7d4c','TV1':'#6b4c8a','Info TV':'#4f5d73','Delfi TV':'#3d6b8a','Lietuvos Rytas TV':'#8a2d3f','2tv':'#5a6b2a'};
+const DAYS=['Sekmadienis','Pirmadienis','Antradienis','Trečiadienis','Ketvirtadienis','Penktadienis','Šeštadienis'];
+const MON=['sausio','vasario','kovo','balandžio','gegužės','birželio','liepos','rugpjūčio','rugsėjo','spalio','lapkričio','gruodžio'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const nowLT=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Vilnius',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{date:`${g('year')}-${g('month')}-${g('day')}`,mins:+g('hour')*60+ +g('minute')}};
+const dnum=d=>{const[y,m,dd]=d.split('-').map(Number);return Date.UTC(y,m-1,dd)/864e5};
+const addDay=(d,n)=>{const t=new Date((dnum(d)+n)*864e5);return t.toISOString().slice(0,10)};
+const dayName=d=>{const[y,m,dd]=d.split('-').map(Number);const w=new Date(Date.UTC(y,m-1,dd)).getUTCDay();return`${DAYS[w]}, ${MON[m-1]} ${dd} d.`};
+const short=d=>{const[,m,dd]=d.split('-').map(Number);return`${MON[m-1]} ${dd} d.`};
+const tmin=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m};
+const isNight=t=>tmin(t)<300;
+const plural=(n,a,b,c)=>n%10===1&&n%100!==11?a:(n%10>=2&&(n%100<10||n%100>=20)?b:c);
+const key=s=>`${s.date} ${s.time} ${s.ch}`;
+let store={};try{store=JSON.parse(localStorage.getItem('kkb-stars')||'{}')}catch(e){store={}}
+const saveStars=()=>{try{localStorage.setItem('kkb-stars',JSON.stringify(store))}catch(e){}};
+
+const NOW=nowLT();
+let weeks=[],sel=null,chFilter='Visi',onlyPicks=false,onlyStars=false;
+
+function countdown(){
+  const d=NOW.date,el=$('count');let html;
+  const to=(t)=>dnum(t)-dnum(d);
+  if(d<'2026-12-24'){const n=to('2026-12-24');html=`Iki Kūčių liko <b>${n}</b> ${plural(n,'diena','dienos','dienų')}`}
+  else if(d==='2026-12-24')html='Šiandien <b>Kūčios</b> – jaukaus vakaro!';
+  else if(d<='2026-12-26')html='<b>Linksmų Kalėdų!</b>';
+  else if(d<'2027-01-01'){const n=to('2027-01-01');html=`Iki Naujųjų liko <b>${n}</b> ${plural(n,'diena','dienos','dienų')}`}
+  else html='<b>Laimingų Naujųjų!</b>';
+  el.innerHTML=html;
+}
+
+function chip(c){return`<span class="ch" style="--c:${CH[c]||'#4a4f63'}">${esc(c)}</span>`}
+function kindBadge(k){return k==='kaledinis'?'<span class="kind k-kaledinis">Kalėdinis</span>':'<span class="kind">Šventinė klasika</span>'}
+function allShows(){return weeks.flatMap(w=>(w.shows||[]).map(s=>({...s,_w:w})))}
+function isPick(s){return(s._w?.picks||[]).some(p=>p.date===s.date&&p.time===s.time&&p.ch===s.ch)}
+const sortS=(a,b)=>a.date===b.date?tmin(a.time)-tmin(b.time):a.date<b.date?-1:1;
+
+function renderToday(){
+  $('today-date').textContent=dayName(NOW.date);
+  const all=allShows();
+  const tomorrow=addDay(NOW.date,1);
+  const list=all.filter(s=>(s.date===NOW.date&&!isNight(s.time))||(s.date===tomorrow&&isNight(s.time))).sort(sortS);
+  const box=$('today');
+  if(!list.length){
+    const next=all.filter(s=>s.date>NOW.date).sort(sortS)[0];
+    box.innerHTML=`<p class="empty">Šiandien kalėdinių filmų per TV nerodo.${next?` Artimiausias – <b>${esc(next.title)}</b>, ${esc(short(next.date))} ${esc(next.time)}, ${esc(next.ch)}.`:''}</p>`;
+    return;
+  }
+  box.innerHTML='<ul class="tlist">'+list.map(s=>{
+    const past=s.date===NOW.date&&NOW.mins-tmin(s.time)>120;
+    return`<li class="trow${past?' past':''}"><div class="big">${esc(s.time)}${s.date!==NOW.date?'<small>po vidurnakčio</small>':past?'<small>jau rodė</small>':''}</div><div><div class="meta">${chip(s.ch)}${kindBadge(s.kind)}${isPick(s)?'<span class="pm">Patariame</span>':''}</div><h3>${esc(s.title)}</h3><p class="orig">${esc([s.orig,s.year,s.genre].filter(Boolean).join(' · '))}</p></div></li>`}).join('')+'</ul>';
+}
+
+const curWeek=()=>weeks.find(w=>NOW.date>=w.from&&NOW.date<=w.to)||(NOW.date<weeks[0].from?weeks[0]:weeks[weeks.length-1]);
+const filtersOn=()=>chFilter!=='Visi'||onlyPicks||onlyStars;
+function showLi(s){const k=key(s),on=!!store[k];
+  return`<li class="show${isPick(s)?' is-pick':''}"><div class="time">${esc(s.time)}${isNight(s.time)?'<small>naktį</small>':''}</div><div><div class="meta">${chip(s.ch)}${kindBadge(s.kind)}${isPick(s)?'<span class="pm">Patariame</span>':''}</div><h4>${esc(s.title)}</h4><p class="orig">${esc([s.orig,s.year,s.genre].filter(Boolean).join(' · '))}</p><p class="about">${esc(s.about)}</p></div><button class="star" data-k="${esc(k)}" aria-pressed="${on}" aria-label="${on?'Pašalinti iš mano sąrašo':'Noriu žiūrėti'}">★</button></li>`}
+const dayBlock=(d,body)=>`<section class="day"><h3>${esc(dayName(d))}${d===NOW.date?'<span class="badge-today">Šiandien</span>':''}</h3>${body}</section>`;
+
+function renderPicks(){
+  const w=(sel==='all'?curWeek():weeks.find(x=>x.id===sel))||{};
+  $('picks-sub').textContent=w.label?`${w.label} – ką verta pamatyti`:'Ką verta pamatyti šią savaitę';
+  const shows=(w.shows||[]);
+  const cards=(w.picks||[]).map(p=>{const s=shows.find(x=>x.date===p.date&&x.time===p.time&&x.ch===p.ch);if(!s)return'';
+    return`<article class="card"><span class="seal" aria-hidden="true">★</span><h3>${esc(s.title)}</h3><p class="when">${esc(dayName(s.date))} · ${esc(s.time)} · ${esc(s.ch)}</p><p>${esc(p.why)}</p></article>`}).join('');
+  $('picks').innerHTML=cards||'<p class="empty">Šios savaitės patarimai pasirodys, kai bus paskelbta programa.</p>';
+}
+
+function renderTabs(){
+  const cur=weeks.find(w=>NOW.date>=w.from&&NOW.date<=w.to);
+  $('tabs').innerHTML=`<button class="tab all" role="tab" id="tab-all" data-w="all" aria-selected="${sel==='all'}"><b>Visos savaitės</b><span>Visa programa iki sausio 1 d.</span></button>`+weeks.map(w=>`<button class="tab" role="tab" id="tab-${esc(w.id)}" data-w="${esc(w.id)}" aria-selected="${w.id===sel}"><b>${esc(w.label)}</b><span>${w===cur?'Ši savaitė':NOW.date>w.to?'Praėjo':(w.shows||[]).length?'Programa paskelbta':'Netrukus'}</span></button>`).join('');
+}
+
+function renderWeek(){
+  const all=sel==='all';
+  const w=all?null:weeks.find(x=>x.id===sel);if(!all&&!w)return;
+  $('intro').textContent=all?'Visi kalėdiniai ir šventiniai filmai nuo gruodžio 4 d. iki sausio 1 d. Naujų dienų programa atsiranda pirmadieniais ir ketvirtadieniais.':(w.intro||'');
+  const shows=(all?allShows():(w.shows||[]).map(s=>({...s,_w:w}))).sort(sortS);
+  const chans=[...new Set(shows.map(s=>s.ch))];
+  if(chFilter!=='Visi'&&!chans.includes(chFilter))chFilter='Visi';
+  $('chips').innerHTML=shows.length?['Visi',...chans].map(c=>`<button class="chip" data-ch="${esc(c)}" aria-pressed="${c===chFilter}">${esc(c)}</button>`).join('')+`<button class="chip" data-f="picks" aria-pressed="${onlyPicks}">Tik patarimai</button><button class="chip" data-f="stars" aria-pressed="${onlyStars}">★ Mano sąrašas</button>`:'';
+  const vis=shows.filter(s=>(chFilter==='Visi'||s.ch===chFilter)&&(!onlyPicks||isPick(s))&&(!onlyStars||store[key(s)]));
+  if(all){
+    const out=weeks.map(wk=>{
+      const ws=vis.filter(s=>s._w===wk),has=(wk.shows||[]).length;
+      let body=[...new Set(ws.map(s=>s.date))].map(d=>dayBlock(d,'<ul class="shows">'+ws.filter(s=>s.date===d).map(showLi).join('')+'</ul>')).join('');
+      if(!has)body=`<p class="note">${NOW.date>wk.to?'Šios savaitės duomenų nėra.':'Šios savaitės programa dar neskelbta.'}</p>`;
+      else if(!ws.length)body='<p class="note">Pagal pasirinktus filtrus filmų nėra.</p>';
+      if(has&&wk.checkedTo&&wk.checkedTo<wk.to)body+=`<p class="note">Programa paskelbta iki ${esc(short(wk.checkedTo))}, likusios dienos – netrukus.</p>`;
+      return`<h3 class="wk">${esc(wk.label)}</h3>${body}`;
+    });
+    $('days').innerHTML=out.join('');return;
+  }
+  if(!shows.length){$('days').innerHTML=`<p class="state">${NOW.date>w.to?'Šios savaitės duomenų nėra.':'Šios savaitės programa dar neskelbta – ji atsiras čia, kai tik TV kanalai ją paskelbs (atnaujinama pirmadieniais ir ketvirtadieniais).'}</p>`;return}
+  const out=[];
+  for(let d=w.from;d<=w.to;d=addDay(d,1)){
+    const ds=vis.filter(s=>s.date===d);
+    let body;
+    if(ds.length)body='<ul class="shows">'+ds.map(showLi).join('')+'</ul>';
+    else if(w.checkedTo&&d>w.checkedTo)body='<p class="note">Šios dienos programa dar neskelbta.</p>';
+    else if(filtersOn())body='<p class="note">Pagal pasirinktus filtrus filmų nėra.</p>';
+    else body='<p class="note">Šią dieną kalėdinių filmų nerodo.</p>';
+    out.push(dayBlock(d,body));
+  }
+  $('days').innerHTML=out.join('');
+}
+
+function renderAll(){renderTabs();renderPicks();renderWeek()}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;sel=b.dataset.w;renderAll();b.scrollIntoView({block:'nearest',inline:'nearest'});document.getElementById('tab-'+sel)?.focus()});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const ids=['all',...weeks.map(w=>w.id)];const n=ids[ids.indexOf(sel)+(e.key==='ArrowRight'?1:-1)];if(!n)return;sel=n;renderAll();const t=document.getElementById('tab-'+sel);t?.focus();t?.scrollIntoView({block:'nearest',inline:'nearest'})});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.dataset.f==='picks')onlyPicks=!onlyPicks;else if(b.dataset.f==='stars')onlyStars=!onlyStars;else chFilter=b.dataset.ch;renderWeek()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const k=b.dataset.k;if(store[k])delete store[k];else store[k]=1;saveStars();renderWeek()});
+
+function load(){
+  const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),10000);
+  fetch('weeks.json',{cache:'no-store',signal:ctl.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
+    clearTimeout(timer);
+    const got=Array.isArray(data.weeks)?data.weeks:[];
+    const map=new Map(FRAME.map(f=>[f.id,{...f}]));
+    for(const w of got){if(w&&typeof w.id==='string')map.set(w.id,{...(map.get(w.id)||{}),...w})}
+    weeks=[...map.values()].filter(w=>w.from&&w.to).sort((a,b)=>a.from<b.from?-1:1);
+    const cur=weeks.find(w=>NOW.date>=w.from&&NOW.date<=w.to);
+    sel=(cur||(NOW.date<weeks[0].from?weeks[0]:weeks[weeks.length-1])).id;
+    if(data.updated){const u=new Date(data.updated);if(!isNaN(u))$('updated').textContent='Atnaujinta '+u.toLocaleString('lt-LT',{timeZone:'Europe/Vilnius',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})+'. Programa atnaujinama pirmadieniais ir ketvirtadieniais iki sausio 1 d.'}
+    renderToday();renderAll();
+  }).catch(()=>{clearTimeout(timer);
+    const msg='<p class="state">Nepavyko užkrauti programos. Patikrinkite ryšį ir atnaujinkite puslapį.</p>';
+    $('today').innerHTML=msg;$('days').innerHTML=msg;$('picks').innerHTML='';
+  });
+}
+countdown();$('today-date').textContent=dayName(NOW.date);load();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){
+  const cv=$('snow'),cx=cv.getContext('2d');let W=0,H=0,flakes=[];
+  const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);const n=Math.min(90,Math.round(W*H/9000));flakes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.2+.6,s:Math.random()*.6+.3,w:Math.random()*Math.PI*2}))};
+  size();addEventListener('resize',size);
+  let raf=0;
+  const tick=()=>{cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';for(const f of flakes){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.35;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill()}raf=requestAnimationFrame(tick)};
+  raf=requestAnimationFrame(tick);
+  document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden)raf=requestAnimationFrame(tick)});
+  addEventListener('pointerdown',e=>{for(let i=0;i<7;i++){const s=document.createElement('span');s.className='spark';const a=i/7*6.283,d=18+Math.random()*16;s.style.left=e.clientX-3+'px';s.style.top=e.clientY-3+'px';s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),720)}},{passive:true});
+}
+}
+</script>
+</body>
+</html>
