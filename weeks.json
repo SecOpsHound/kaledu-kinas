@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T10:28:00+02:00",
+  "updated": "2026-12-07T15:29:00+02:00",
   "source": "https://www.tv3.lt/programos/lietuviski-kanalai",
   "weeks": [
     {
@@ -33,12 +33,12 @@
       "label": "Gruodžio 7–13 d.",
       "from": "2026-12-07",
       "to": "2026-12-13",
-      "checkedTo": "2026-12-10",
-      "intro": "Kiekvieną darbo dienos vakarą 21:00 TV8 kviečia į vis naują jaukią kalėdinę istoriją, o mėgstantiems įtampos – „Kietas riešutėlis 2“ ir pūgos apimtoje Ispanijoje vykstanti „Audra Mikaela“. Savaitgalio programą papildysime, kai tik ji paaiškės.",
+      "checkedTo": "2026-12-12",
+      "intro": "Darbo dienų vakarais 21:00 TV8 kviečia į vis naują jaukią kalėdinę istoriją, penktadienį visa šeima keliauja į užburtą „Ledo šalies“ žiemą, o šeštadienį laukia „Kalėdų karštinė“ su Arnoldu Schwarzeneggeriu ir „Vienas namuose 2“. Įtampos mėgėjams – „Kietas riešutėlis 2“ ir pūgos apimtoje Ispanijoje vykstanti „Audra Mikaela“, o sekmadienio programą papildysime, kai tik ji paaiškės.",
       "picks": [
-        { "date": "2026-12-09", "time": "21:00", "ch": "TV8", "why": "Imbierinių namelių konkursas, sugedusi orkaitė ir sena meilė – saldžiausias savaitės vakaras su Lacey Chabert." },
-        { "date": "2026-12-10", "time": "21:00", "ch": "TV8", "why": "Vokiška šventinė drama apie pirmąją pažintį su mylimojo paaugliais vaikais. Šilta, jautri ir su humoru." },
-        { "date": "2026-12-08", "time": "21:00", "ch": "TV8", "why": "Kelionė pagal tėčio paliktą žemėlapį ir balso žinutę – jauki kalėdinė istorija antradienio vakarui." }
+        { "date": "2026-12-11", "time": "19:30", "ch": "TV3", "why": "Penktadienio vakaras visai šeimai: Ana, Elza, linksmasis sniego senis Olafas ir dainos, kurias mažieji niūniuos dar ilgai. Pats metas susisupti į pledą ir pasinerti į tikrą žiemos stebuklą." },
+        { "date": "2026-12-12", "time": "20:05", "ch": "TV3 Plus", "why": "Arnoldas Schwarzeneggeris ir prieškalėdinė pirkinių beprotybė – juokingiausios Kūčių lenktynės dėl vieno žaislo. Smagi šeštadienio vakaro komedija visai šeimai." },
+        { "date": "2026-12-09", "time": "21:00", "ch": "TV8", "why": "Imbierinių namelių konkursas, sugedusi orkaitė ir sena meilė – saldžiausias savaitės vakaras su Lacey Chabert." }
       ],
       "shows": [
         { "date": "2026-12-07", "time": "02:45", "ch": "LRT Plius", "title": "Mažosios moterys", "orig": "Little Women", "year": 2019, "kind": "klasika", "genre": "drama", "about": "Pakartojimas naktį: Gretos Gerwig ekranizacija apie keturias seseris Marč." },
@@ -48,7 +48,15 @@
         { "date": "2026-12-09", "time": "21:00", "ch": "TV8", "title": "Saldžiausios Kalėdos", "orig": "The Sweetest Christmas", "year": 2017, "kind": "kaledinis", "genre": "melodrama", "about": "Konditerė Kailė patenka į imbierinių namelių konkurso finalą, o kai sugenda jos orkaitė, į pagalbą ateina buvęs mylimasis Nikas. Vaidina Lacey Chabert." },
         { "date": "2026-12-09", "time": "22:30", "ch": "TV3", "title": "Kietas riešutėlis 2", "orig": "Die Hard 2", "year": 1990, "kind": "kaledinis", "genre": "veiksmo", "about": "Kūčių vakarą Vašingtono oro uoste Makleinas vėl stoja prieš teroristus. Veiksmo filmas suaugusiems." },
         { "date": "2026-12-10", "time": "01:35", "ch": "LNK", "title": "Audra Mikaela", "orig": "Mikaela", "year": 2025, "kind": "kaledinis", "genre": "veiksmo", "about": "Pakartojimas naktį: Trijų Karalių išvakarėse pūgos užkluptoje Ispanijoje plėšikai užpuola pinigų gabenimo automobilį." },
-        { "date": "2026-12-10", "time": "21:00", "ch": "TV8", "title": "Kalėdų vaivorykštė", "orig": "Ein Regenbogen zu Weihnachten", "year": 2023, "kind": "kaledinis", "genre": "drama", "about": "Veterinarė Nikolė ir vienišas tėvas Martinas planuoja šventinę vakarienę, per kurią ji pagaliau susipažins su jo paaugliais vaikais, tačiau vakaras pasisuka visai ne taip, kaip tikėtasi." }
+        { "date": "2026-12-10", "time": "21:00", "ch": "TV8", "title": "Kalėdų vaivorykštė", "orig": "Ein Regenbogen zu Weihnachten", "year": 2023, "kind": "kaledinis", "genre": "drama", "about": "Veterinarė Nikolė ir vienišas tėvas Martinas planuoja šventinę vakarienę, per kurią ji pagaliau susipažins su jo paaugliais vaikais, tačiau vakaras pasisuka visai ne taip, kaip tikėtasi." },
+        { "date": "2026-12-11", "time": "19:30", "ch": "TV3", "title": "Ledo šalis", "orig": "Frozen", "year": 2013, "kind": "klasika", "genre": "animacinis miuziklas", "about": "Disney pasaka apie drąsią princesę Aną, kuri su ledo prekeiviu Kristofu, elniu Svenu ir sniego seniu Olafu leidžiasi ieškoti sesers Elzos, netyčia įkalinusios Arendelio karalystę amžinoje žiemoje. Tikra žiemos klasika visai šeimai." },
+        { "date": "2026-12-11", "time": "21:00", "ch": "TV8", "title": "Skirtingų kartų Kalėdos", "orig": "A Christmas for the Ages", "year": 2023, "kind": "kaledinis", "genre": "šeimos drama", "about": "Jauniausios anūkės paskatintos, keturių kartų moterys prisimena, kaip jų šeimoje buvo švenčiamos Kalėdos nuo 1940-ųjų iki šių dienų. Vaidina Cheryl Ladd ir Natasha Bure." },
+        { "date": "2026-12-12", "time": "01:25", "ch": "TV3", "title": "Kietas riešutėlis 2", "orig": "Die Hard 2", "year": 1990, "kind": "kaledinis", "genre": "veiksmo", "about": "Pakartojimas naktį: Kūčių vakarą Vašingtono oro uoste Makleinas vėl stoja prieš teroristus. Veiksmo filmas suaugusiems." },
+        { "date": "2026-12-12", "time": "04:00", "ch": "TV3", "title": "Togo", "orig": "Togo", "year": 2019, "kind": "klasika", "genre": "žiemos nuotykis", "about": "Pakartojimas naktį: tikra istorija apie šunų kinkinį, 1925-ųjų žiemą per Aliaską gabenusį vaistus nuo difterijos. Vaidina Willem Dafoe." },
+        { "date": "2026-12-12", "time": "15:30", "ch": "TV8", "title": "Vienas namuose 2. Pasiklydęs Niujorke", "orig": "Home Alone 2: Lost in New York", "year": 1992, "kind": "kaledinis", "genre": "šeimos komedija", "about": "Šįkart Kevinas per Kalėdas atsiduria vienas Niujorke – o tie patys vagys jau laisvėje. Vaidina Macaulay Culkin ir Catherine O'Hara." },
+        { "date": "2026-12-12", "time": "16:45", "ch": "TV3", "title": "Kalėdų karštinė", "orig": "Jingle All the Way", "year": 1996, "kind": "kaledinis", "genre": "šeimos komedija", "about": "Darbe paskendęs tėtis Hovardas Kūčių dieną leidžiasi į beprotiškas lenktynes po miestą, kad sūnui gautų visur išpirktą metų žaislą – superherojaus Turbo-Man figūrėlę. Vaidina Arnold Schwarzenegger ir Sinbad." },
+        { "date": "2026-12-12", "time": "20:05", "ch": "TV3 Plus", "title": "Kalėdų karštinė", "orig": "Jingle All the Way", "year": 1996, "kind": "kaledinis", "genre": "šeimos komedija", "about": "Vakare per TV3 Plus: Kūčių dieną tėtis Hovardas lenktyniauja po visą miestą, kad sūnui gautų visur išpirktą Turbo-Man figūrėlę. Vaidina Arnold Schwarzenegger ir Sinbad." },
+        { "date": "2026-12-12", "time": "22:50", "ch": "TV8", "title": "Skirtingų kartų Kalėdos", "orig": "A Christmas for the Ages", "year": 2023, "kind": "kaledinis", "genre": "šeimos drama", "about": "Pakartojimas: keturių kartų moterys prisimena, kaip jų šeimoje buvo švenčiamos Kalėdos nuo 1940-ųjų iki šių dienų." }
       ]
     }
   ]
