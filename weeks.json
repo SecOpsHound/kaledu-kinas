@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T18:40:00+02:00",
+  "updated": "2026-12-17T08:30:00+02:00",
   "source": "https://www.tv3.lt/programos/lietuviski-kanalai",
   "weeks": [
     {
@@ -70,7 +70,7 @@
       "from": "2026-12-14",
       "to": "2026-12-20",
       "checkedTo": "2026-12-20",
-      "intro": "Kalėdos jau visai čia pat: TV8 kas vakarą kviečia į vis naują jaukią kalėdinę istoriją, penktadienį visa šeima grįžta į užburtą „Ledo šalies 2“ pasaulį, o savaitgalį laukia „Paskutinės Kalėdos“, „Kaip išgyventi Kalėdas“, nauja pasaka „Trys karalaitės“ ir „Vienas namuose 4“. Užsiplikykite cinamoninės arbatos ir mėgaukitės šventiniu kinu visa šeima!",
+      "intro": "Kalėdos jau visai čia pat: šįvakar TV8 kviečia į jaukią istoriją „Visiems ramios nakties“, penktadienį visa šeima grįžta į užburtą „Ledo šalies 2“ pasaulį, o savaitgalį laukia „Paskutinės Kalėdos“, „Kaip išgyventi Kalėdas“, „Vienas namuose 3“, nauja pasaka „Trys karalaitės“ ir „Vienas namuose 4“. Užsiplikykite cinamoninės arbatos ir mėgaukitės šventiniu kinu visa šeima!",
       "picks": [
         { "date": "2026-12-18", "time": "19:30", "ch": "TV3", "why": "Penktadienio vakaras visai šeimai: Elza, Ana ir linksmasis Olafas leidžiasi į paslaptingą kelionę į šiaurę, o naujos dainos skambės dar ilgai po filmo. Pats metas susisupti į pledą ir pasinerti į žiemos pasaką." },
         { "date": "2026-12-19", "time": "15:20", "ch": "TV3", "why": "Šeštadienio popietei – šilta ir šmaikšti kalėdinė istorija apie antrąsias galimybes, skambant George'o Michaelio dainoms. Su Emilia Clarke ir Emma Thompson šventinė nuotaika garantuota." },
@@ -101,6 +101,20 @@
         { "date": "2026-12-20", "time": "19:30", "ch": "TV3", "title": "Vienas namuose 4", "orig": "Home Alone 4", "year": 2002, "kind": "kaledinis", "genre": "šeimos komedija", "about": "Tėvams išsiskyrus, Kevinas nusprendžia Kalėdas praleisti su tėčiu prabangiuose jo draugės namuose, kur netrukus vėl pasirodo senas pažįstamas vagis Marvas. Vaidina Mike Weinberg ir French Stewart." },
         { "date": "2026-12-20", "time": "21:00", "ch": "TV8", "title": "Kalėdinė kelionė laiku", "orig": "A Timeless Christmas", "year": 2020, "kind": "kaledinis", "genre": "melodrama", "about": "1903 m. gruodį po ginčo su sužadėtine išradėjas Čarlzas Vaitlis nualpsta ir pabunda 2020-aisiais savo paties dvare, paverstame muziejumi, kur jam į pagalbą ateina kuratorė Megan. Vaidina Ryan Paevey ir Erin Cahill." },
         { "date": "2026-12-20", "time": "22:50", "ch": "TV8", "title": "Paslaptingas dvaras", "orig": "Mystery on Mistletoe Lane", "year": 2023, "kind": "kaledinis", "genre": "melodrama", "about": "Pakartojimas: vieniša mama Heidė su vaikais įsikelia į seną namą, kur vaikai randa paslėptas elnių figūrėles su užuominomis apie dvarą, kuriame kadaise užgeso Kalėdų šviesos." }
+      ]
+    },
+    {
+      "id": "2026-12-21",
+      "label": "Gruodžio 21–27 d.",
+      "from": "2026-12-21",
+      "to": "2026-12-27",
+      "checkedTo": "2026-12-23",
+      "intro": "Kalėdų savaitė jau čia pat! Kol kas programas patikrinome iki gruodžio 23 d.: naktį į pirmadienį LRT Plius kartoja šiltą kalėdinę komediją „Laimingiausias laikas“, o Kūčių ir Kalėdų filmus pridėsime, vos tik kanalai paskelbs šventines programas.",
+      "picks": [
+        { "date": "2026-12-21", "time": "00:30", "ch": "LRT Plius", "why": "Šmaikšti ir šilta kalėdinė komedija apie meilę, šeimos šventes ir drąsą būti savimi. Puikus pasirinkimas nakties pelėdoms, mėgstančioms jaukų šventinį kiną." }
+      ],
+      "shows": [
+        { "date": "2026-12-21", "time": "00:30", "ch": "LRT Plius", "title": "Laimingiausias laikas", "orig": "Happiest Season", "year": 2020, "kind": "kaledinis", "genre": "romantinė komedija", "about": "Pakartojimas naktį: Abigailė per Kalėdas ketina pasipiršti savo merginai Harper, tačiau sužino, kad ši savo šeimai dar neprisipažino esanti lesbietė. Vaidina Kristen Stewart, Mackenzie Davis ir Mary Steenburgen." }
       ]
     }
   ]
